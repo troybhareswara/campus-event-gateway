@@ -1,0 +1,10 @@
+title = "UNDIKNAS Campus Event Gateway - Custom Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "undiknas-internal-api-key"
+description = "Deteksi kebocoran token API internal kampus UNDIKNAS"
+regex = '''UNDIKNAS-SEC-[A-Z0-9]{16}'''
+keywords = ["UNDIKNAS-SEC-"]

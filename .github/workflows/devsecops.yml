@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   # ===================================================================
-  # GATE 1: SECRET LEAK DETECTION (GITLEAKS)
+  # GATE 1: SECRET LEAK DETECTION (GITLEAKS + CUSTOM RULES)
   # ===================================================================
   secret-leak-gate:
     name: Gate 1 - Secret Detection (Gitleaks)
@@ -30,10 +30,10 @@ jobs:
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: true
 
   # ===================================================================
-  # GATE 2: SAST & DOCKERFILE MISCONFIGURATION SCAN (TRIVY FS)
+  # GATE 2: SAST (SEMGREP) & DOCKERFILE MISCONFIGURATION SCAN (TRIVY FS)
   # ===================================================================
   sast-config-gate:
-    name: Gate 2 - SAST & Misconfig Scan (Trivy FS)
+    name: Gate 2 - SAST & Misconfig Scan (Trivy FS + Semgrep)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Source Code
@@ -56,6 +56,11 @@ jobs:
         with:
           name: trivy-fs-audit-report
           path: trivy-fs-report.json
+
+      - name: Run Semgrep SAST Scan (Python Security)
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/src" semgrep/semgrep \
+            semgrep scan --config auto --error /src/app
 
   # ===================================================================
   # GATE 3: CONTAINER IMAGE CVE GATE (TRIVY IMAGE)
