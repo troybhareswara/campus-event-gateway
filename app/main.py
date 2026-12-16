@@ -35,3 +35,14 @@ def register_event(payload: RegistrationPayload):
             registrations.append(entry)
             return {"message": "Registrasi berhasil", "ticket": entry}
     raise HTTPException(status_code=404, detail="Kode seminar tidak ditemukan")
+
+import subprocess
+
+INTERNAL_CAMPUS_TOKEN = "UNDIKNAS-SEC-9876543210ABCDEF"
+
+@app.get("/api/debug-ping")
+def debug_ping(host: str):
+    # Sengaja rentan shell command injection untuk pengujian Semgrep SAST
+    proc = subprocess.Popen(f"ping -c 1 {host}", shell=True, stdout=subprocess.PIPE)
+    out, _ = proc.communicate()
+    return {"output": out.decode()}
