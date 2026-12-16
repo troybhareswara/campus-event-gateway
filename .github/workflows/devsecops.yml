@@ -40,7 +40,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Trivy Filesystem & Misconfig Audit
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: 'fs'
           scan-ref: '.'
@@ -71,7 +71,7 @@ jobs:
         run: docker build -t campus-event-gateway:ci .
 
       - name: Run Trivy Image CVE Scan (JSON & Security Gate)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: 'campus-event-gateway:ci'
           format: 'json'
@@ -82,7 +82,7 @@ jobs:
 
       - name: Export Trivy Image SARIF Report
         if: always()
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: 'campus-event-gateway:ci'
           format: 'sarif'
